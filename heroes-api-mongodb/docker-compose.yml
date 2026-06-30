@@ -1,0 +1,37 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: heroes-api
+    ports:
+      - "3000:3000"
+    environment:
+      MONGODB_CNN: mongodb://admin:admin123@mongodb:27017/heroesdb?authSource=admin
+      PORT: 3000
+    depends_on:
+      - mongodb
+    networks:
+      - heroes-network
+
+  mongodb:
+    image: mongo:latest
+    container_name: heroes-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: heroesdb
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - heroes-network
+
+volumes:
+  mongo_data:
+
+networks:
+  heroes-network:
+    driver: bridge
