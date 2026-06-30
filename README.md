@@ -21,7 +21,7 @@ The following screenshots confirm that the data was successfully migrated from t
 ---
 
 ### Protagonists Collection
-<img src="./screenshot/Screenshot_2026-06-29_21-55-33.png" alt="Protagonists Collection in MongoDB Compass" width="800"/>
+<img src="./screenshot/protagonist.png" alt="Protagonists Collection in MongoDB Compass" width="800"/>
 
 ---
 
